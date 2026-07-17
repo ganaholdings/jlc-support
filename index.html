@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joker's Last Call — Support</title>
+<meta name="description" content="Official support page for Joker's Last Call — a dark casino card roguelike. How to play, FAQ, and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+KR:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0806;
+    --panel:#151009;
+    --panel-2:#1b140b;
+    --gold:#c9a45c;
+    --gold-bright:#e8c987;
+    --crimson:#8b1a1a;
+    --crimson-bright:#c0392b;
+    --ink:#d8cdb8;
+    --ink-dim:#8f8470;
+    --line:rgba(201,164,92,.28);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Noto Serif KR','Noto Serif',serif;
+    font-size:17px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(201,164,92,.07), transparent 60%),
+      radial-gradient(900px 500px at 85% 110%, rgba(139,26,26,.10), transparent 60%);
+  }
+  main,header,footer{position:relative;z-index:1}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  a{color:var(--gold-bright);text-decoration:none;border-bottom:1px solid rgba(232,201,135,.35)}
+  a:hover{color:#fff;border-bottom-color:#fff}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
+
+  /* language toggle */
+  .lang-en .ko{display:none!important}
+  body:not(.lang-en) .en{display:none!important}
+
+  /* ── hero ─────────────────────────── */
+  header.hero{
+    text-align:center;
+    padding:76px 24px 56px;
+    border-bottom:1px solid var(--line);
+    background:
+      linear-gradient(rgba(11,8,6,.55), rgba(11,8,6,.94)),
+      url('img/battle.jpg') center 30%/cover no-repeat;
+  }
+  .hero .suit{
+    font-size:26px;color:var(--crimson-bright);
+    letter-spacing:.5em;text-indent:.5em;margin-bottom:18px;
+  }
+  h1{
+    font-family:'Cinzel',serif;font-weight:700;
+    font-size:clamp(34px,6vw,58px);
+    letter-spacing:.10em;
+    color:var(--gold-bright);
+    text-shadow:0 2px 24px rgba(201,164,92,.35);
+    line-height:1.15;
+  }
+  .hero .tagline{
+    margin-top:14px;
+    font-style:italic;color:var(--ink);
+    font-size:clamp(16px,2.4vw,20px);
+    letter-spacing:.06em;
+  }
+  .hero .badge{
+    display:inline-block;margin-top:26px;
+    font-family:'Cinzel',serif;font-size:13px;font-weight:500;
+    letter-spacing:.34em;text-indent:.34em;
+    color:var(--gold);
+    border:1px solid var(--line);
+    padding:9px 22px;
+  }
+  .lang-switch{
+    position:absolute;top:18px;right:22px;display:flex;gap:2px;
+  }
+  .lang-switch button{
+    background:rgba(11,8,6,.7);color:var(--ink-dim);
+    border:1px solid var(--line);
+    font-family:'Cinzel',serif;font-size:12px;letter-spacing:.14em;
+    padding:6px 13px;cursor:pointer;
+  }
+  .lang-switch button.on{color:var(--gold-bright);background:rgba(201,164,92,.12)}
+
+  /* ── nav ─────────────────────────── */
+  nav.toc{
+    border-bottom:1px solid var(--line);
+    background:rgba(21,16,9,.92);
+    position:sticky;top:0;z-index:5;backdrop-filter:blur(6px);
+  }
+  nav.toc .wrap{
+    display:flex;justify-content:center;flex-wrap:wrap;gap:8px 34px;
+    padding:14px 24px;
+  }
+  nav.toc a{
+    font-family:'Cinzel',serif;font-size:13px;font-weight:500;
+    letter-spacing:.2em;color:var(--ink-dim);border-bottom:none;
+  }
+  nav.toc a:hover{color:var(--gold-bright)}
+
+  /* ── sections ─────────────────────── */
+  section{padding:72px 0 12px}
+  .sec-head{text-align:center;margin-bottom:44px}
+  .sec-head .suit-sm{color:var(--crimson-bright);font-size:18px;letter-spacing:.4em;text-indent:.4em}
+  h2{
+    font-family:'Cinzel',serif;font-weight:700;
+    font-size:clamp(24px,3.6vw,32px);
+    letter-spacing:.14em;color:var(--gold-bright);
+    margin-top:10px;
+  }
+  .sec-head .rule{
+    width:110px;height:1px;margin:18px auto 0;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+
+  /* how to play */
+  .guide{display:grid;gap:22px}
+  .g-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:26px 28px 24px;
+  }
+  .g-card h3{
+    font-family:'Cinzel',serif;font-size:16px;font-weight:700;
+    letter-spacing:.16em;color:var(--gold);
+    display:flex;align-items:baseline;gap:12px;margin-bottom:12px;
+  }
+  .g-card h3 .pip{color:var(--crimson-bright);font-size:15px}
+  .g-card p{color:var(--ink);font-size:16px}
+  .g-card .kv{margin-top:10px;border-top:1px dashed rgba(201,164,92,.2);padding-top:12px}
+  .kv-row{display:flex;gap:14px;padding:4px 0;font-size:15.5px}
+  .kv-row .k{
+    flex:0 0 120px;color:var(--gold-bright);
+    font-family:'Cinzel',serif;font-size:13px;letter-spacing:.08em;
+    padding-top:3px;
+  }
+  .kv-row .v{color:var(--ink)}
+  .tip{
+    margin-top:14px;padding:12px 16px;
+    background:rgba(139,26,26,.12);
+    border-left:2px solid var(--crimson-bright);
+    font-size:15px;color:var(--ink);
+  }
+  .tip b{color:var(--gold-bright);font-weight:600}
+
+  /* screenshots */
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media(max-width:720px){.shots{grid-template-columns:1fr}}
+  figure.shot{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:10px;
+  }
+  figure.shot img{
+    width:100%;display:block;
+    border:1px solid rgba(201,164,92,.15);
+  }
+  figure.shot figcaption{
+    padding:12px 6px 6px;
+    font-size:14.5px;color:var(--ink-dim);text-align:center;
+    font-style:italic;
+  }
+
+  /* faq */
+  details.faq{
+    border:1px solid var(--line);
+    background:var(--panel);
+    margin-bottom:14px;
+  }
+  details.faq summary{
+    cursor:pointer;list-style:none;
+    padding:18px 22px;
+    font-weight:600;color:var(--ink);
+    display:flex;align-items:baseline;gap:14px;
+    font-size:16.5px;
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::before{
+    content:"♦";color:var(--crimson-bright);font-size:13px;flex:0 0 auto;
+    transition:transform .2s;
+  }
+  details.faq[open] summary::before{transform:rotate(90deg)}
+  details.faq .a{
+    padding:0 22px 20px 49px;color:var(--ink);
+    font-size:15.5px;border-top:1px dashed rgba(201,164,92,.16);
+    padding-top:14px;
+  }
+  details.faq .a code{
+    font-family:ui-monospace,Menlo,monospace;font-size:13.5px;
+    background:rgba(201,164,92,.1);padding:2px 7px;
+    border:1px solid rgba(201,164,92,.2);color:var(--gold-bright);
+  }
+
+  /* contact */
+  .contact-card{
+    background:var(--panel-2);
+    border:1px solid var(--gold);
+    text-align:center;
+    padding:44px 28px;
+  }
+  .contact-card .lead{font-size:17px;margin-bottom:20px}
+  .contact-card .mail{
+    display:inline-block;
+    font-family:'Cinzel',serif;font-size:clamp(16px,2.8vw,21px);
+    letter-spacing:.08em;font-weight:700;
+    color:var(--gold-bright);
+    border:1px solid var(--line);
+    padding:14px 30px;margin-bottom:18px;
+  }
+  .contact-card .note{font-size:14.5px;color:var(--ink-dim)}
+
+  footer{
+    margin-top:80px;
+    border-top:1px solid var(--line);
+    text-align:center;
+    padding:38px 24px 46px;
+    color:var(--ink-dim);font-size:14px;
+  }
+  footer .suits{color:var(--crimson);letter-spacing:.6em;text-indent:.6em;margin-bottom:14px;font-size:15px}
+  footer .links{margin-bottom:12px}
+  footer .links a{margin:0 12px}
+
+  @media (prefers-reduced-motion:no-preference){
+    .g-card,figure.shot,details.faq{transition:border-color .25s}
+    .g-card:hover,figure.shot:hover{border-color:rgba(201,164,92,.55)}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button id="btn-ko" type="button" onclick="setLang('ko')">한국어</button>
+    <button id="btn-en" type="button" onclick="setLang('en')">EN</button>
+  </div>
+  <div class="suit">♠ ♥ ♦ ♣</div>
+  <h1>JOKER'S LAST CALL</h1>
+  <p class="tagline">Stack it. Break it. Call it.</p>
+  <span class="badge ko">공식 지원 페이지</span>
+  <span class="badge en">OFFICIAL SUPPORT</span>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#guide"><span class="ko">게임 안내</span><span class="en">HOW TO PLAY</span></a>
+    <a href="#shots"><span class="ko">스크린샷</span><span class="en">SCREENSHOTS</span></a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact"><span class="ko">문의</span><span class="en">CONTACT</span></a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ══════════ HOW TO PLAY ══════════ -->
+  <section id="guide">
+    <div class="sec-head">
+      <div class="suit-sm">♠</div>
+      <h2><span class="ko">게임 플레이 안내</span><span class="en">HOW TO PLAY</span></h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="guide">
+      <div class="g-card">
+        <h3><span class="pip">♦</span><span class="ko">기본 규칙</span><span class="en">THE BASICS</span></h3>
+        <p class="ko">테이블 중앙 카드와 <b>같은 문양 또는 같은 숫자</b>의 카드를 냅니다. 낼 카드가 없으면 <b>DRAW</b>로 한 장 뽑고 턴이 끝납니다. 모든 전투는 <b>1 vs 2</b> — 당신 혼자 두 명의 상대를 꺾어야 합니다. 패를 먼저 모두 털어내는 쪽이 승리합니다.</p>
+        <p class="en">Play a card matching the <b>suit or rank</b> of the card in the center. If you can't, press <b>DRAW</b> to take a card and end your turn. Every battle is <b>1 vs 2</b> — you alone against two opponents. Empty your hand first to win.</p>
+      </div>
+
+      <div class="g-card">
+        <h3><span class="pip">♦</span><span class="ko">공격 체인과 조커 반사</span><span class="en">ATTACK CHAINS &amp; JOKER REFLECT</span></h3>
+        <p class="ko">공격 카드는 체인으로 누적됩니다. 방어하지 못하면 <b>누적량 전부</b>를 드로우합니다.</p>
+        <p class="en">Attack cards stack into a chain. Fail to defend and you draw the <b>entire accumulated pile</b>.</p>
+        <div class="kv">
+          <div class="kv-row"><span class="k">A</span><span class="v ko">공격 +2장 (A 또는 조커로 방어)</span><span class="v en">Attack +2 (defend with A or Joker)</span></div>
+          <div class="kv-row"><span class="k">2</span><span class="v ko">공격 +3장 (2 또는 조커로 방어)</span><span class="v en">Attack +3 (defend with 2 or Joker)</span></div>
+          <div class="kv-row"><span class="k">JOKER</span><span class="v ko">공격 +5장, 또는 누적 공격 <b>전량 반사</b> (조커로만 방어)</span><span class="v en">Attack +5, or <b>reflect the whole chain</b> back (only a Joker defends)</span></div>
+        </div>
+        <p class="tip ko"><b>핵심:</b> 체인이 커질수록 조커 반사의 파괴력도 커집니다. 언제 조커를 아끼고 언제 터뜨릴지가 이 게임의 전부입니다.</p>
+        <p class="tip en"><b>The core:</b> the bigger the chain, the deadlier your reflect. Knowing when to hold the Joker — and when to fire it — is the whole game.</p>
+      </div>
+
+      <div class="g-card">
+        <h3><span class="pip">♦</span><span class="ko">특수 카드</span><span class="en">SPECIAL CARDS</span></h3>
+        <div class="kv" style="border-top:none;padding-top:0">
+          <div class="kv-row"><span class="k">7</span><span class="v ko">문양 변경 — 원하는 문양을 선언합니다</span><span class="v en">Change suit — declare any suit you like</span></div>
+          <div class="kv-row"><span class="k">J</span><span class="v ko">다음 플레이어의 턴을 건너뜁니다</span><span class="v en">Skip the next player's turn</span></div>
+          <div class="kv-row"><span class="k">Q</span><span class="v ko">턴 순서를 역전시킵니다</span><span class="v en">Reverse the turn order</span></div>
+          <div class="kv-row"><span class="k">K</span><span class="v ko">추가 턴 — 한 번 더 냅니다</span><span class="v en">Extra turn — play again</span></div>
+        </div>
+      </div>
+
+      <div class="g-card">
+        <h3><span class="pip">♦</span><span class="ko">원카드 선언과 버스트</span><span class="en">ONE CARD &amp; BUST</span></h3>
+        <p class="ko">패가 <b>1장</b> 남으면 제한시간 내에 <b>ONE CARD를 선언</b>해야 합니다. 선언 없이 마지막 카드는 낼 수 없습니다. 반대로 패가 한도를 넘게 쌓이면 <b>버스트</b> — HP를 잃습니다. 패는 무기이자 폭탄입니다.</p>
+        <p class="en">Down to <b>one card</b>? You must <b>declare ONE CARD</b> within the time limit — no declaration, no final play. And if your hand swells past the limit, you <b>bust</b> and lose HP. Your hand is both a weapon and a bomb.</p>
+      </div>
+
+      <div class="g-card">
+        <h3><span class="pip">♦</span><span class="ko">런 진행 — 맵, 유물, 판돈</span><span class="en">THE RUN — MAP, RELICS, ANTES</span></h3>
+        <p class="ko">Slay the Spire 방식의 노드 맵을 따라 전투·상점·이벤트·휴식을 선택하며 올라가 <b>보스 2인조</b>와 맞붙습니다. 전투 보상으로 얻는 <b>유물</b>은 런 내내 자동 발동되는 패시브 — 조합에 따라 매 런의 플레이가 완전히 달라집니다. 전투 시작 전 <b>판돈(사이드 벳)</b>을 걸면 조건 달성 시 골드 배율이 붙습니다. 노드 미리보기 패널에서 <b>위험도와 보상</b>을 확인하고 경로를 설계하세요.</p>
+        <p class="en">Climb a Slay-the-Spire-style node map — battles, shops, events, rests — up to a <b>boss duo</b>. <b>Relics</b> earned along the way are passives that fire automatically all run; each combination reshapes how you play. Before a battle, place an <b>ante (side bet)</b> for a gold multiplier if you meet its condition. Check each node's <b>danger and reward preview</b> and plot your route.</p>
+      </div>
+
+      <div class="g-card">
+        <h3><span class="pip">♦</span><span class="ko">난이도</span><span class="en">DIFFICULTY</span></h3>
+        <p class="ko">첫 런은 <b>쉬움(소액판)</b>으로 시작합니다. 런을 한 번 완료하면 <b>보통</b>, 런을 클리어하면 <b>어려움</b>이 열립니다. 난이도가 높을수록 상대 AI는 거칠어지고 보상 배율은 커집니다. 런 도중 바꾼 난이도는 다음 런부터 적용됩니다.</p>
+        <p class="en">Your first run starts on <b>Easy (low stakes)</b>. Finish any run to unlock <b>Normal</b>; clear a run to unlock <b>Hard</b>. Higher stakes mean rougher AI and bigger reward multipliers. Difficulty changed mid-run applies from your next run.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ SCREENSHOTS ══════════ -->
+  <section id="shots">
+    <div class="sec-head">
+      <div class="suit-sm">♥</div>
+      <h2><span class="ko">스크린샷</span><span class="en">SCREENSHOTS</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="shots">
+      <figure class="shot">
+        <img src="img/battle.jpg" alt="1 vs 2 card battle at a dark casino table" loading="lazy">
+        <figcaption class="ko">1 vs 2 전투 — 어둠의 테이블에서 벌어지는 카드전</figcaption>
+        <figcaption class="en">1 vs 2 battle at the dark table</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/map.jpg" alt="Node map with danger preview panel" loading="lazy">
+        <figcaption class="ko">노드 맵 — 위험도를 읽고 경로를 설계</figcaption>
+        <figcaption class="en">The node map — read the danger, plot the route</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/ante.jpg" alt="Ante side bet selection before battle" loading="lazy">
+        <figcaption class="ko">판돈을 걸어라 — 사이드 벳으로 배율을 노린다</figcaption>
+        <figcaption class="en">Place your ante — side bets for bigger takes</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/shop.jpg" alt="Black market shop with relics" loading="lazy">
+        <figcaption class="ko">암시장 — 유물 구매와 판매</figcaption>
+        <figcaption class="en">The black market — buy and sell relics</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/difficulty.jpg" alt="Difficulty selection screen with three stakes" loading="lazy">
+        <figcaption class="ko">난이도 선택 — 판이 클수록 상대는 세진다</figcaption>
+        <figcaption class="en">Choose your stakes — higher tables, harder players</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/roundclear.jpg" alt="Round clear reward screen" loading="lazy">
+        <figcaption class="ko">라운드 클리어 — 유물과 골드, 판돈 회수</figcaption>
+        <figcaption class="en">Round clear — relics, gold, and your ante back</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ══════════ FAQ ══════════ -->
+  <section id="faq">
+    <div class="sec-head">
+      <div class="suit-sm">♦</div>
+      <h2>FAQ</h2>
+      <div class="rule"></div>
+    </div>
+
+    <details class="faq">
+      <summary><span class="ko">시스템 요구사항이 어떻게 되나요?</span><span class="en">What are the system requirements?</span></summary>
+      <div class="a">
+        <p class="ko">Windows 10/11 64비트에서 동작합니다. 저사양 사양에서도 무리 없이 구동되도록 설계된 2D 카드 게임입니다. 자세한 최소/권장 사양은 Steam 상점 페이지를 참고해 주세요.</p>
+        <p class="en">Runs on Windows 10/11 (64-bit). It's a 2D card game designed to run comfortably on modest hardware. See the Steam store page for detailed minimum/recommended specs.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary><span class="ko">게임이 실행되지 않거나 튕겨요.</span><span class="en">The game won't launch or crashes.</span></summary>
+      <div class="a">
+        <p class="ko">순서대로 시도해 보세요: ① Steam 라이브러리에서 게임 우클릭 → 속성 → 설치된 파일 → <b>게임 파일 무결성 검사</b> ② 그래픽 드라이버를 최신으로 업데이트 ③ PC 재부팅 후 재실행. 그래도 문제가 계속되면 아래 문의 이메일로 증상과 PC 사양을 보내주세요.</p>
+        <p class="en">Try in order: ① In your Steam library, right-click the game → Properties → Installed Files → <b>Verify integrity of game files</b> ② Update your graphics driver ③ Reboot and relaunch. If it persists, email us below with your symptoms and PC specs.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary><span class="ko">진행 상황(세이브)은 어디에 저장되나요?</span><span class="en">Where is my save data stored?</span></summary>
+      <div class="a">
+        <p class="ko">세이브는 로컬 PC의 사용자 데이터 폴더(<code>AppData\LocalLow</code> 하위)에 저장됩니다. 세이브가 사라진 것 같다면 다른 Windows 계정으로 실행했는지 먼저 확인해 주세요. 복구가 필요하면 문의 이메일로 연락 주시면 안내해 드립니다.</p>
+        <p class="en">Saves are stored locally in your user data folder (under <code>AppData\LocalLow</code>). If a save seems missing, first check whether you launched under a different Windows account. Contact us by email if you need help recovering data.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary><span class="ko">어떤 언어를 지원하나요?</span><span class="en">Which languages are supported?</span></summary>
+      <div class="a">
+        <p class="ko">한국어, 영어, 중국어 간체를 지원합니다. 게임 내 설정 메뉴에서 언제든 변경할 수 있습니다.</p>
+        <p class="en">Korean, English, and Simplified Chinese. You can switch anytime in the in-game settings menu.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary><span class="ko">멀티플레이나 온라인 기능이 있나요?</span><span class="en">Is there multiplayer or online play?</span></summary>
+      <div class="a">
+        <p class="ko">아니요. Joker's Last Call은 <b>싱글플레이 전용</b>입니다. 온라인 계정이나 상시 인터넷 연결이 필요하지 않습니다.</p>
+        <p class="en">No — Joker's Last Call is <b>single-player only</b>. It requires no online account and no persistent internet connection.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary><span class="ko">실제 돈이 걸린 도박 게임인가요?</span><span class="en">Is there real-money gambling?</span></summary>
+      <div class="a">
+        <p class="ko">아니요. 게임 속 골드와 판돈은 모두 <b>게임 내 가상 재화</b>이며, 실제 화폐와 어떠한 형태로도 연결되지 않습니다. 인앱 결제, 확률형 아이템, 유료 재화는 없습니다.</p>
+        <p class="en">No. All gold and antes are <b>in-game virtual currency</b> with no connection to real money in any form. There are no in-app purchases, no loot boxes, no paid currency.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary><span class="ko">환불은 어떻게 하나요?</span><span class="en">How do refunds work?</span></summary>
+      <div class="a">
+        <p class="ko">환불은 Steam 표준 환불 정책을 따릅니다. Steam 고객센터(<a href="https://help.steampowered.com" rel="noopener">help.steampowered.com</a>)에서 신청할 수 있습니다.</p>
+        <p class="en">Refunds follow Steam's standard refund policy. You can request one via Steam Support at <a href="https://help.steampowered.com" rel="noopener">help.steampowered.com</a>.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary><span class="ko">macOS나 모바일 버전 계획이 있나요?</span><span class="en">Any plans for macOS or mobile?</span></summary>
+      <div class="a">
+        <p class="ko">현재는 Windows(Steam) 버전에 집중하고 있습니다. 다른 플랫폼은 출시 이후 검토 예정입니다.</p>
+        <p class="en">We're focused on the Windows (Steam) release for now. Other platforms will be considered after launch.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary><span class="ko">버그를 발견했어요 / 건의사항이 있어요.</span><span class="en">I found a bug / I have a suggestion.</span></summary>
+      <div class="a">
+        <p class="ko">아래 문의 이메일로 보내주세요. 버그 신고 시 <b>발생 상황, 스크린샷, 발생 시점</b>을 함께 적어주시면 훨씬 빠르게 해결할 수 있습니다.</p>
+        <p class="en">Email us below. For bug reports, including <b>what happened, a screenshot, and when it occurred</b> helps us fix it much faster.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ══════════ CONTACT ══════════ -->
+  <section id="contact">
+    <div class="sec-head">
+      <div class="suit-sm">♣</div>
+      <h2><span class="ko">문의</span><span class="en">CONTACT</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="contact-card">
+      <p class="lead ko">버그 신고, 세이브 문제, 기타 문의는 이메일로 받고 있습니다.</p>
+      <p class="lead en">Bug reports, save issues, and all other inquiries — reach us by email.</p>
+      <a class="mail" href="mailto:drgby@ganaholdings.com">drgby@ganaholdings.com</a>
+      <p class="note ko">보통 영업일 기준 2~3일 내에 답변드립니다.</p>
+      <p class="note en">We typically reply within 2–3 business days.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="suits">♠ ♥ ♦ ♣</div>
+  <div class="links">
+    <a href="https://ganaholdings.github.io/jlc-legal/" rel="noopener"><span class="ko">개인정보 처리방침</span><span class="en">Privacy Policy</span></a>
+  </div>
+  <p>© 2026 Gana Holdings Co., Ltd. All rights reserved.</p>
+  <p style="margin-top:6px;font-style:italic;color:var(--crimson-bright);font-size:13px">The house always deals one last hand.</p>
+</footer>
+
+<script>
+  function setLang(l){
+    document.body.classList.toggle('lang-en', l==='en');
+    document.documentElement.lang = l;
+    document.getElementById('btn-ko').classList.toggle('on', l==='ko');
+    document.getElementById('btn-en').classList.toggle('on', l==='en');
+    try{localStorage.setItem('jlc-lang', l);}catch(e){}
+  }
+  (function(){
+    var saved=null;
+    try{saved=localStorage.getItem('jlc-lang');}catch(e){}
+    var l = saved || ((navigator.language||'').toLowerCase().indexOf('ko')===0 ? 'ko' : 'en');
+    setLang(l);
+  })();
+</script>
+
+</body>
+</html>
